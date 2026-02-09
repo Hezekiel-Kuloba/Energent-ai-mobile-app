@@ -1,16 +1,118 @@
-# energent_ai_mobile_app
+# Energent MOBILE APP POC - Main Summary & Essential Flutter Commands
 
-A new Flutter project.
+## 📱 **App Summary**
 
-## Getting Started
+**Energent POC** is a Flutter mobile app that enables natural language control of a remote desktop via AI chat. Users can:
+- Chat with an AI agent (Claude via Next.js backend)
+- Send commands to manipulate a remote desktop (E2B sandbox) (Stil in development)
+- Get real-time web search results
+- Manage multiple chat sessions
+- Monitor tool executions via debug panel
 
-This project is a starting point for a Flutter application.
+## 🏗️ **Key Architecture**
+- **Frontend**: Flutter with Riverpod state management
+- **Backend**: Next.js API with Anthropic Claude + E2B SDK
+- **Communication**: NDJSON streaming (not SSE)
+- **Data Flow**: User → Flutter → Next.js → Claude → Tools → Stream back
 
-A few resources to get you started if this is your first Flutter project:
+## 🔧 **Core Features**
+1. **Chat Interface** - Real-time message streaming with NDJSON parsing
+2. **Desktop Control** - 12+ tools (screenshots, clicks, typing, bash, etc.)
+3. **Web Search** - Integrated via Serper API
+4. **Session Management** - Multi-chat with persistence
+5. **VNC Viewer** - Desktop screen display
+6. **Debug Panel** - Tool execution monitoring
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## 🚀 **MAIN FLUTTER COMMANDS**
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### 1. **Run the App**
+```bash
+# Basic run (auto-detects device)
+flutter run
+
+# Run on specific platform
+flutter run -d chrome      # Web
+flutter run -d android     # Android
+flutter run -d ios         # iOS
+
+# Run with hot reload (default)
+flutter run --hot-reload
+```
+
+### 2. **Build Commands**
+```bash
+# Build APK for Android
+flutter build apk --release
+
+# Build App Bundle (Play Store)
+flutter build appbundle --release
+
+# Build for iOS
+flutter build ios --release
+
+# Build for Web
+flutter build web --release
+```
+
+### 3. **Project Setup**
+```bash
+# Get dependencies
+flutter pub get
+
+# Update dependencies
+flutter pub upgrade
+
+# Clean project
+flutter clean
+
+# Analyze code
+flutter analyze
+```
+
+### 4. **Testing**
+```bash
+# Run all tests
+flutter test
+
+# Run with coverage
+flutter test --coverage
+```
+
+### 5. **Essential Maintenance**
+```bash
+# Check Flutter installation
+flutter doctor
+
+# Update Flutter SDK
+flutter upgrade
+
+# Format code
+dart format lib/
+```
+
+## ⚙️ **Quick Start**
+```bash
+# 1. Start backend server (separate terminal)
+cd backend && npm run dev
+
+# 2. Run Flutter app
+flutter run -d chrome
+
+# 3. Or for mobile
+flutter run -d android
+```
+
+## 📡 **API Response Format**
+App expects **NDJSON** streaming:
+```
+f:{"messageId":"msg-123"}   # First message with ID
+0:"Hello"                    # Text chunks
+0:" world!"
+e:{...}                      # End marker
+```
+
+**Key Files**:
+- `api_service.dart` - NDJSON stream handling
+- `dashboard_screen.dart` - Main UI
+- `session_provider.dart` - State management
+- `backend/route.ts` - Tool execution logic
