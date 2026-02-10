@@ -1,5 +1,8 @@
 # Energent MOBILE APP POC - Main Summary & Essential Flutter Commands
 
+<img width="1080" height="2400" alt="Screenshot_1770666049" src="https://github.com/user-attachments/assets/5e3ad4f3-afe4-464c-95b7-76c5a9a867b9" />
+
+
 ## 📱 **App Summary**
 
 **Energent POC** is a Flutter mobile app that enables natural language control of a remote desktop via AI chat. Users can:
