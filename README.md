@@ -1,13 +1,20 @@
 # Energent MOBILE APP POC - Main Summary & Essential Flutter Commands
 
-<img width="1080" height="2400" alt="Screenshot_1770666049" src="https://github.com/user-attachments/assets/5e3ad4f3-afe4-464c-95b7-76c5a9a867b9" />
+## 📱 **App Screenshots**
 
+| | | |
+|---|---|---|
+| <img width="320" height="720" alt="Chat Interface" src="https://github.com/user-attachments/assets/5e3ad4f3-afe4-464c-95b7-76c5a9a867b9" /> | <img width="320" height="720" alt="Message Flow" src="https://github.com/user-attachments/assets/7bd960e0-927c-4bac-bdc4-c2d51dbd5232" /> | <img width="320" height="720" alt="Desktop Control" src="https://github.com/user-attachments/assets/98f71745-ccb0-4390-94c8-2690579bccff" /> |
+| <img width="320" height="720" alt="VNC Viewer" src="https://github.com/user-attachments/assets/aae9db0c-24e4-4ab0-bd72-93db48e46a79" /> | <img width="320" height="720" alt="Tool Panel" src="https://github.com/user-attachments/assets/20214b26-526e-4816-9593-27b7901ea6a3" /> | <img width="320" height="720" alt="Debug Panel" src="https://github.com/user-attachments/assets/8f92a5d4-cda3-4804-8434-346e4c63ec9a" /> |
+| <img width="320" height="720" alt="Session Manager" src="https://github.com/user-attachments/assets/0390784a-ff4f-4b8b-b4ff-0f82379cf146" /> | <img width="320" height="720" alt="Web Search Results" src="https://github.com/user-attachments/assets/276351cd-f822-4f1e-8207-fe0baa564f34" /> | |
+
+---
 
 ## 📱 **App Summary**
 
 **Energent POC** is a Flutter mobile app that enables natural language control of a remote desktop via AI chat. Users can:
 - Chat with an AI agent (Claude via Next.js backend)
-- Send commands to manipulate a remote desktop (E2B sandbox) (Stil in development)
+- Send commands to manipulate a remote desktop (E2B sandbox) (Still in development)
 - Get real-time web search results
 - Manage multiple chat sessions
 - Monitor tool executions via debug panel
